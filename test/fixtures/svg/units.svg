@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written for test/io-svg.test.mjs: the same length written in every absolute unit. With no viewBox one user unit is a CSS pixel, 1/96 in.
+     The first six rectangles are each 1 in wide and 0.5 in tall, 0.6 in below the one before, written another way:
+     1in = 96px = 72pt = 6pc = 25.4mm = 2.54cm. The seventh has a 1 mm stroke. The page is 6 in x 5 in. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="6in" height="5in">
+  <rect x="0.5in"   y="0.1in" width="1in"    height="0.5in"/>
+  <rect x="48px"    y="0.7in" width="96px"   height="48px"/>
+  <rect x="36pt"    y="1.3in" width="72pt"   height="36pt"/>
+  <rect x="3pc"     y="1.9in" width="6pc"    height="3pc"/>
+  <rect x="12.7mm"  y="2.5in" width="25.4mm" height="12.7mm"/>
+  <rect x="1.27cm"  y="3.1in" width="2.54cm" height="1.27cm"/>
+  <rect x="3.5in"   y="0.1in" width="2in"    height="0.2in" fill="none" stroke="#000000" stroke-width="1mm"/>
+</svg>

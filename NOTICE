@@ -1,0 +1,26 @@
+AlmostVector
+Copyright (c) 2026 AlmostWorks
+
+This product is licensed under either of
+
+  - the MIT license (LICENSE-MIT), or
+  - the Apache License, Version 2.0 (LICENSE-APACHE)
+
+at your option. The names, logos and application icons of AlmostCAD, AlmostPDF and AlmostVector are not covered by
+either license; see TRADEMARKS.md.
+
+Third-party software and data
+-----------------------------
+The program is built with open-source packages from npm. The build writes the complete list, with the license text of
+every package that is inside the program, to dist/third-party-licenses.txt, and the About box shows it under
+"Open-Source Licenses". ATTRIBUTION.md says who they are and what they are used for.
+
+Two more works are used that are not npm packages. Their notices are in the same file:
+
+  - cavalier_contours (Rust library, https://github.com/jbuckmccready/cavalier_contours), MIT OR Apache-2.0.
+    The Offset Path command (src/core/geom/offset.js) is a JavaScript port of the method of that library.
+    The license texts are tools/license-texts/cavalier_contours.LICENSE-MIT and tools/license-texts/apache-2.0.LICENSE.
+
+  - ezdxf (Python library, https://github.com/mozman/ezdxf), MIT license, Copyright (c) 2020 Manfred Moitzi.
+    The standard DXF color table in src/data/dxf.json (indexes 1 to 249) was read from it.
+    The license text is tools/license-texts/ezdxf.LICENSE.

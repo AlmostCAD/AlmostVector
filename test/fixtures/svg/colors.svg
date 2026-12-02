@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written for test/io-svg.test.mjs: one square for every way to write a colour. Expected fills, in order (the test spells them out):
+     1 red  2 rebeccapurple  3 CornflowerBlue  4 #abc  5 #aabbcc  6 #aabbcc80  7 #abcd  8 rgb(10,200,30)  9 rgb(10%,20%,30%)
+     10 rgba(255 0 0 / 50%)  11 hsl(120,100%,25%)  12 hsla(240,100%,50%,0.25)  13 transparent (no fill)  14 none  15 RED (upper case)
+     16 rgb(300,-5,0) (clamped)  17 grey  18 gray -->
+<svg xmlns="http://www.w3.org/2000/svg" width="4in" height="3in" viewBox="0 0 400 300">
+  <rect x="10"  y="10" width="30" height="30" fill="red"/>
+  <rect x="50"  y="10" width="30" height="30" fill="rebeccapurple"/>
+  <rect x="90"  y="10" width="30" height="30" fill="CornflowerBlue"/>
+  <rect x="130" y="10" width="30" height="30" fill="#abc"/>
+  <rect x="170" y="10" width="30" height="30" fill="#aabbcc"/>
+  <rect x="210" y="10" width="30" height="30" fill="#aabbcc80"/>
+  <rect x="250" y="10" width="30" height="30" fill="#abcd"/>
+  <rect x="290" y="10" width="30" height="30" fill="rgb(10,200,30)"/>
+  <rect x="330" y="10" width="30" height="30" fill="rgb(10%,20%,30%)"/>
+  <rect x="10"  y="60" width="30" height="30" fill="rgba(255 0 0 / 50%)"/>
+  <rect x="50"  y="60" width="30" height="30" fill="hsl(120,100%,25%)"/>
+  <rect x="90"  y="60" width="30" height="30" fill="hsla(240,100%,50%,0.25)"/>
+  <rect x="130" y="60" width="30" height="30" fill="transparent" stroke="#000000"/>
+  <rect x="170" y="60" width="30" height="30" fill="none" stroke="#000000"/>
+  <rect x="210" y="60" width="30" height="30" fill="RED"/>
+  <rect x="250" y="60" width="30" height="30" fill="rgb(300,-5,0)"/>
+  <rect x="290" y="60" width="30" height="30" fill="grey"/>
+  <rect x="330" y="60" width="30" height="30" fill="gray"/>
+</svg>

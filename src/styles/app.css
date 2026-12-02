@@ -1,0 +1,10 @@
+/* AlmostVector standalone: JDCAD theme variables + the module styles + the boot screen. */
+@import './theme.css';
+@import './jdvector.css';
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--app-bg); color: var(--text); }
+#app { position: absolute; inset: 0; }
+#app.booting { display: flex; align-items: center; justify-content: center; }
+.boot-logo { font: 700 42px/1 "Segoe UI", system-ui, sans-serif; color: var(--text); letter-spacing: .02em; }
+.boot-logo span { color: var(--accent); margin-left: 0; }

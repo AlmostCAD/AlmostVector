@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written for test/io-svg.test.mjs: gradients and patterns become one flat colour (the mean of the gradient's stops, a grey for a pattern).
+     Page 4 in x 3 in, 1 unit = 0.01 in. Shapes in order:
+     1 linear red -> blue          => #800080 (the mean of #ff0000 and #0000ff, each channel rounded)
+     2 radial, stops through href  => the stops of #lin3: #000000, #ffffff, #ff0000 => #aa5555 (170, 85, 85)
+     3 pattern                     => #808080
+     4 url(#nothing) #00ff00       => #00ff00 (the fallback colour)
+     5 url(#nothing)               => no fill
+     6 a stroke with a gradient  => flat colour too -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="4in" height="3in" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="lin1" x1="0" x2="1">
+      <stop offset="0" stop-color="#ff0000"/>
+      <stop offset="1" style="stop-color:#0000ff"/>
+    </linearGradient>
+    <linearGradient id="lin3">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="0.5" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ff0000"/>
+    </linearGradient>
+    <radialGradient id="rad" xlink:href="#lin3" cx="0.5" cy="0.5" r="0.5"/>
+    <pattern id="pat" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#000000"/></pattern>
+  </defs>
+  <rect x="10" y="10" width="60" height="40" fill="url(#lin1)"/>
+  <rect x="80" y="10" width="60" height="40" fill="url(#rad)"/>
+  <rect x="150" y="10" width="60" height="40" fill="url(#pat)"/>
+  <rect x="220" y="10" width="60" height="40" fill="url(#nothing) #00ff00"/>
+  <rect x="290" y="10" width="60" height="40" fill="url(#nothing)" stroke="#000000"/>
+  <rect x="10" y="70" width="60" height="40" fill="none" stroke="url(#lin1)" stroke-width="6"/>
+</svg>

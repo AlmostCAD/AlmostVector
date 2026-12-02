@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written for test/io-svg.test.mjs: svg elements inside svg, with and without a viewBox, and the preserveAspectRatio choices.
+     Page 4 in x 3 in, 1 unit = 0.01 in. Everything inside each nested svg stays inside its own viewport (the reader does not clip). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="4in" height="3in" viewBox="0 0 400 300">
+  <!-- a viewport without a viewBox: only a shift by x and y -->
+  <svg x="10" y="10" width="100" height="80">
+    <rect x="5" y="5" width="40" height="30" fill="#cc3333"/>
+    <circle cx="70" cy="50" r="15" fill="#3333cc"/>
+  </svg>
+  <!-- a viewBox twice the size of the viewport: everything is halved -->
+  <svg x="130" y="10" width="100" height="80" viewBox="0 0 200 160">
+    <rect x="10" y="10" width="80" height="60" fill="#33aa33"/>
+    <circle cx="150" cy="100" r="30" fill="#ffaa00"/>
+  </svg>
+  <!-- a viewBox of another shape: meet (the default), xMidYMid -->
+  <svg x="250" y="10" width="120" height="80" viewBox="0 0 40 40">
+    <rect x="2" y="2" width="36" height="36" fill="none" stroke="#000000" stroke-width="1"/>
+    <circle cx="20" cy="20" r="10" fill="#9933cc"/>
+  </svg>
+  <!-- xMinYMin slice -->
+  <svg x="10" y="110" width="120" height="80" viewBox="0 0 40 40" preserveAspectRatio="xMinYMin slice">
+    <rect x="2" y="2" width="20" height="20" fill="#cc3399"/>
+  </svg>
+  <!-- none: stretched -->
+  <svg x="150" y="110" width="120" height="80" viewBox="0 0 40 40" preserveAspectRatio="none">
+    <circle cx="20" cy="20" r="15" fill="#0099cc"/>
+  </svg>
+  <!-- xMaxYMax meet, one more svg inside it -->
+  <svg x="290" y="110" width="100" height="80" viewBox="0 0 50 50" preserveAspectRatio="xMaxYMax meet">
+    <svg x="5" y="5" width="20" height="20" viewBox="0 0 10 10">
+      <rect width="10" height="10" fill="#999900"/>
+    </svg>
+    <rect x="30" y="30" width="15" height="15" fill="#006666"/>
+  </svg>
+  <!-- percentages are of the nearest viewport -->
+  <svg x="10" y="210" width="200" height="80" viewBox="0 0 100 100">
+    <rect x="10%" y="10%" width="50%" height="30%" fill="#aa3300"/>
+  </svg>
+</svg>

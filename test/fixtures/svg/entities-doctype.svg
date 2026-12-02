@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [
+  <!ENTITY side "60">
+  <!ENTITY red "#cc0000">
+  <!ENTITY ns_svg "http://www.w3.org/2000/svg">
+]>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<!-- Hand-written for test/io-svg.test.mjs: the odd corners of the XML around the drawing. A DOCTYPE with entities used in attributes,
+     a processing instruction, comments, CDATA, a prefixed svg namespace, a foreign element and attribute, xml:space.
+     Page 4 in x 3 in. Three shapes: the square from the entity values, the CDATA-styled one, and the one with a prefix. -->
+<svg:svg xmlns:svg="&ns_svg;" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:my="http://example.com/mine" width="4in" height="3in" viewBox="0 0 400 300" my:note="ignored">
+  <svg:style><![CDATA[ .cd { fill: #00aa00; stroke: none } ]]></svg:style>
+  <!-- the entity values are the numbers -->
+  <svg:rect x="10" y="10" width="&side;" height="&side;" fill="&red;"/>
+  <svg:rect class="cd" x="100" y="10" width="60" height="60"/>
+  <my:thing x="1" y="1" width="1000" height="1000"/>
+  <svg:g xml:space="preserve" my:note="x"><svg:circle cx="230" cy="40" r="30" fill="#0000cc"/></svg:g>
+</svg:svg>

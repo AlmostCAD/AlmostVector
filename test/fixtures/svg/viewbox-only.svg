@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written for test/io-svg.test.mjs: no width and no height, only a viewBox (what many editors and web tools write).
+     One user unit is a CSS pixel, so the page is 288 x 216 px = 3 in x 2.25 in. The square is 1 in at (0.5 in, 0.5 in) from the top left. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 216">
+  <rect x="48" y="48" width="96" height="96" fill="#336699"/>
+</svg>

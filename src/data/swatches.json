@@ -1,0 +1,22 @@
+[
+  { "name": "Black", "color": "#000000", "group": "Basic" },
+  { "name": "White", "color": "#ffffff", "group": "Basic" },
+  { "name": "Dark gray", "color": "#404040", "group": "Gray" },
+  { "name": "Gray", "color": "#808080", "group": "Gray" },
+  { "name": "Light gray", "color": "#bfbfbf", "group": "Gray" },
+  { "name": "Pale gray", "color": "#e6e6e6", "group": "Gray" },
+  { "name": "Red", "color": "#ff0000", "group": "Primary" },
+  { "name": "Orange", "color": "#ff8000", "group": "Primary" },
+  { "name": "Yellow", "color": "#ffff00", "group": "Primary" },
+  { "name": "Green", "color": "#00a000", "group": "Primary" },
+  { "name": "Cyan", "color": "#00ffff", "group": "Primary" },
+  { "name": "Blue", "color": "#0000ff", "group": "Primary" },
+  { "name": "Magenta", "color": "#ff00ff", "group": "Primary" },
+  { "name": "Cut line", "color": "#d40000", "group": "Shop" },
+  { "name": "Mark line", "color": "#0066cc", "group": "Shop" },
+  { "name": "Bend line", "color": "#009933", "group": "Shop" },
+  { "name": "Note", "color": "#cc00cc", "group": "Shop" },
+  { "name": "Mild steel", "color": "#7f8387", "group": "Shop" },
+  { "name": "Stainless", "color": "#c3c8cc", "group": "Shop" },
+  { "name": "Aluminum", "color": "#dfe3e6", "group": "Shop" }
+]

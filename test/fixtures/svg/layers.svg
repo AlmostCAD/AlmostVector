@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-written for test/io-svg.test.mjs, in the way vector editors mark layers. Page 4 in x 3 in, 1 unit = 0.01 in.
+     A top level <g> with data-name or ed:groupmode="layer" (any namespace prefix) is a layer of the new document, in file order
+     (the first is the bottom one). Loose shapes between layers make a layer of their own, named "Layer N" where N is its place.
+     Expected layers: "Layer 1" (2 shapes), "Dimensions" (1 shape + a group of 2), "Empty" (nothing), "Layer 4" (the loose rect), "Notes" (1 shape).
+     The layer that is switched off (display:none) is not imported at all. -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     xmlns:ed="http://example.org/editor-namespace"
+     x="0px" y="0px" width="4in" height="3in" viewBox="0 0 400 300" style="enable-background:new 0 0 400 300;" xml:space="preserve">
+  <ed:namedview id="base" pagecolor="#ffffff" ed:zoom="1"/>
+  <g id="Layer_1_1" data-name="Layer 1">
+    <rect x="10" y="10" width="40" height="30" fill="#cc3333"/>
+    <circle cx="100" cy="25" r="15" fill="#3333cc"/>
+  </g>
+  <g id="layer2" ed:groupmode="layer" ed:label="Dimensions">
+    <line x1="10" y1="60" x2="150" y2="60" stroke="#000000"/>
+    <g id="arrowheads">
+      <path d="M10 60 l8 -3 v6 z" fill="#000000"/>
+      <path d="M150 60 l-8 -3 v6 z" fill="#000000"/>
+    </g>
+  </g>
+  <g id="layer3" data-name="Empty"/>
+  <g id="hiddenLayer" data-name="Hidden" style="display:none"><rect x="0" y="0" width="400" height="300" fill="#000000"/></g>
+  <rect x="200" y="100" width="60" height="40" fill="#33cc33"/>
+  <g id="notes" data-name="Notes"><path d="M300 200 L350 250" stroke="#cc00cc" stroke-width="3"/></g>
+</svg>

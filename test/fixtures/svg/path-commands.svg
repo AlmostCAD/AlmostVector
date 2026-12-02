@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written for test/io-svg.test.mjs: one path per family of path commands, drawn big enough to see in a picture.
+     Page 4 in x 3 in, one user unit = 0.01 in. The pictures are checked against a real renderer (resvg) in the test. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="4in" height="3in" viewBox="0 0 400 300">
+  <g fill="none" stroke="#000000" stroke-width="2">
+    <!-- M L Z, absolute; two subpaths -->
+    <path d="M10 10 L60 10 L60 60 L10 60 Z M25 25 L45 25 L45 45 L25 45 Z"/>
+    <!-- relative m l h v z; the pair after m is an implicit relative lineto -->
+    <path d="m80 10 30 0 0 30 h-30 v-30 z m 10 10 l 10 0 0 10 -10 0 z"/>
+    <!-- C and S (smooth), absolute and relative -->
+    <path d="M140 60 C 150 10 170 10 180 60 S 210 110 220 60 s 20 -50 40 0"/>
+    <!-- Q and T -->
+    <path d="M10 140 Q 30 90 60 140 T 110 140 t 50 0"/>
+    <!-- two half circles, then the four arcs between two points that are 41.2 apart on a radius of 25 (flags large/sweep: 00, 01, 10, 11) -->
+    <path d="M200 100 A 25 25 0 0 0 250 100"/>
+    <path d="M200 100 A 25 25 0 0 1 250 100"/>
+    <path d="M270 90 A 25 25 0 0 0 310 100"/>
+    <path d="M330 90 A 25 25 0 0 1 370 100"/>
+    <path d="M270 150 A 25 25 0 1 0 310 160"/>
+    <path d="M330 150 A 25 25 0 1 1 370 160"/>
+    <!-- rotated ellipse arc, radius too small for the chord (scaled up), zero radius (a line) -->
+    <path d="M20 200 A 30 12 30 0 1 70 220"/>
+    <path d="M90 200 A 5 5 0 0 1 150 230"/>
+    <path d="M170 200 A 0 10 0 0 1 220 230"/>
+    <!-- flags written without separators, numbers written tight: 1e1, .5, -.5, 5.5.5 -->
+    <path d="M240 200a10 10 0 1110 0 10 10 0 1010 0"/>
+    <path d="M300 200l1e1-.5.5 5.5"/>
+    <!-- a path that goes wrong in the middle: what comes before is kept -->
+    <path d="M10 270 L60 250 L 90 270 L80 xx 200 200"/>
+    <!-- a subpath after Z starts where the last one started -->
+    <path d="M120 250 L170 250 L170 290 Z L120 290"/>
+  </g>
+</svg>

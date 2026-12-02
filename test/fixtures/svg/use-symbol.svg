@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written for test/io-svg.test.mjs: defs, use of a shape, of a group, of a symbol (with a viewBox), of an svg, use of a use,
+     xlink:href and href, x / y / transform on use, and the way fill set on a use reaches what it draws. Page 4 in x 3 in.
+     What is drawn inside a symbol or svg stays inside its view box (they clip, the reader does not). -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="4in" height="3in" viewBox="0 0 400 300">
+  <defs>
+    <rect id="box" width="30" height="20"/>
+    <g id="pair" stroke="#000000" stroke-width="2">
+      <rect width="30" height="20" fill="#cc3333"/>
+      <circle cx="40" cy="10" r="8" fill="#3333cc"/>
+    </g>
+    <symbol id="star" viewBox="0 0 10 10">
+      <path d="M5 2 L5.72 3.72 L8 3.72 L6.14 5.46 L6.86 8 L5 6.56 L3.14 8 L3.86 5.46 L2 3.72 L4.28 3.72 Z"/>
+    </symbol>
+    <svg id="inner" width="40" height="40" viewBox="0 0 4 4">
+      <circle cx="2" cy="2" r="1.5"/>
+    </svg>
+  </defs>
+  <use href="#box" x="10" y="10" fill="#ff6600"/>
+  <use xlink:href="#box" x="60" y="10" fill="#00aa44" stroke="#000000"/>
+  <use href="#pair" x="120" y="10"/>
+  <use href="#pair" transform="translate(220 10) scale(1.2)"/>
+  <use href="#star" x="10" y="60" width="60" height="60" fill="#ffcc00" stroke="#000000"/>
+  <use href="#star" x="90" y="60" width="90" height="45" fill="#cc00cc"/>
+  <use href="#inner" x="200" y="60" fill="#0066cc"/>
+  <use href="#inner" x="260" y="60" width="80" height="80" fill="#cc6600"/>
+  <g id="twice"><use href="#pair" x="10" y="160"/></g>
+  <use href="#twice" x="150" y="0"/>
+  <use href="#twice" x="0" y="80"/>
+</svg>

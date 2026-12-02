@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written for test/io-svg.test.mjs: things this reader cannot turn into lines and curves. It draws every plain shape and says what it left out.
+     Left out and counted: 2 text, 1 image, 1 foreignObject. Drawn whole but with a warning about the clip, mask or filter: 3 shapes.
+     Page 4 in x 3 in, 1 unit = 0.01 in. 6 path items come out (ids start with "kept"). -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="4in" height="3in" viewBox="0 0 400 300">
+  <defs>
+    <clipPath id="clip"><rect x="0" y="0" width="20" height="20"/></clipPath>
+    <mask id="mask"><rect x="0" y="0" width="400" height="300" fill="#ffffff"/></mask>
+    <filter id="blur"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <rect id="kept-1" x="10" y="10" width="40" height="30" fill="#cc3333"/>
+  <text x="60" y="30" font-size="14">Hello</text>
+  <g>
+    <text x="60" y="60">World <tspan fill="#ff0000">again</tspan></text>
+    <rect id="kept-2" x="10" y="60" width="40" height="30" fill="#33cc33"/>
+  </g>
+  <image x="110" y="10" width="40" height="30" xlink:href="data:image/png;base64,iVBORw0KGgo="/>
+  <foreignObject x="160" y="10" width="60" height="30"><div xmlns="http://www.w3.org/1999/xhtml">html</div></foreignObject>
+  <rect id="kept-3" x="230" y="10" width="40" height="30" fill="#3333cc" clip-path="url(#clip)"/>
+  <rect id="kept-4" x="280" y="10" width="40" height="30" fill="#cc33cc" mask="url(#mask)"/>
+  <rect id="kept-5" x="330" y="10" width="40" height="30" fill="#33cccc" filter="url(#blur)"/>
+  <rect id="kept-6" x="110" y="60" width="40" height="30" fill="#cccc33"/>
+  <metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/></metadata>
+  <title>The title is not a shape</title>
+  <desc>Neither is the description</desc>
+</svg>

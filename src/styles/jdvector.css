@@ -1,0 +1,355 @@
+/* AlmostVector module styles. Everything is scoped under .jdv-root so the workspace can live inside the JDcad hub; colours
+   come from the JDCAD theme variables (src/styles/theme.css). This is the BASE layer: the family's font, scrollbars,
+   buttons, inputs, menus, dialogs, panels and toasts, with the values copied from JD PDF's jdpdf.css (keep them in step).
+   The editor's own parts (canvas overlays, tool options, layers, swatches ...) are added below by src/app as built.
+   Class names: .jdv-<thing>, e.g. .jdv-btn, .jdv-input, .jdv-menu, .jdv-dlg, .jdv-panel, .jdv-toast. */
+
+.jdv-root {
+  position: absolute; inset: 0; display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 260px; /* tool strip | canvas | panels */
+  grid-template-rows: 32px 30px minmax(0, 1fr) 24px; /* top bar | drawing tabs | work area | status bar */
+  grid-template-areas: "top top top" "tabs tabs tabs" "strip canvas right" "status status status";
+  background: var(--app-bg); color: var(--text);
+  font: 400 12px/1.35 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  user-select: none; -webkit-user-select: none; overflow: hidden;
+}
+.jdv-root *, .jdv-root *::before, .jdv-root *::after { box-sizing: border-box; }
+.jdv-root, .jdv-root * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+.jdv-root button, .jdv-root input, .jdv-root select, .jdv-root textarea { font: inherit; color: inherit; }
+.jdv-root button { cursor: default; }
+.jdv-root .jdv-ico, .jdv-root .jdv-ico svg { display: inline-block; width: 18px; height: 18px; vertical-align: middle; }
+.jdv-root svg { overflow: visible; }
+
+/* ---------- frame: top bar, tool strip, canvas, panel column, status bar ---------- */
+.jdv-root .jdv-top { grid-area: top; display: flex; align-items: stretch; min-width: 0; background: var(--bar-bg); border-bottom: 1px solid var(--border); position: relative; z-index: 5; }
+.jdv-root .jdv-strip { grid-area: strip; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; min-height: 0; overflow-y: auto; overflow-x: hidden; background: var(--tb-bg); border-right: 1px solid var(--border); }
+.jdv-root .jdv-canvas { grid-area: canvas; position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--canvas-bot); }
+.jdv-root .jdv-right { grid-area: right; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; background: var(--panel-solid); border-left: 1px solid var(--border); }
+.jdv-root .jdv-status { grid-area: status; display: flex; align-items: center; gap: 4px; padding: 0 6px; min-width: 0; background: var(--bar-bg); border-top: 1px solid var(--border); color: var(--text-dim); white-space: nowrap; overflow: hidden; }
+
+/* drawing tabs (the same look as AlmostPDF's file tabs) */
+.jdv-root .jdv-doctabs { grid-area: tabs; display: flex; align-items: flex-end; gap: 2px; padding: 0 6px; min-width: 0; background: var(--bar-bg); border-bottom: 1px solid var(--border); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.jdv-root .jdv-doctab { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 6px 0 12px; flex: none; background: var(--tb-bg2); border: 1px solid var(--border); border-bottom: 0; border-radius: 5px 5px 0 0; max-width: 260px; min-width: 110px; color: var(--text-dim); }
+.jdv-root .jdv-doctab:hover { color: var(--text); }
+.jdv-root .jdv-doctab.active { background: var(--panel-solid); color: var(--text); box-shadow: inset 0 2px 0 var(--accent); }
+.jdv-root .jdv-doctab-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; flex: 1; }
+.jdv-root .jdv-doctab-dirty { color: var(--orange); font-size: 9px; }
+.jdv-root .jdv-doctab-x, .jdv-root .jdv-doctab-add { width: 18px; height: 18px; padding: 3px; border: 0; background: none; border-radius: 3px; opacity: .65; flex: none; }
+.jdv-root .jdv-doctab-x .jdv-ico, .jdv-root .jdv-doctab-add .jdv-ico, .jdv-root .jdv-doctab-x svg, .jdv-root .jdv-doctab-add svg { width: 100%; height: 100%; display: block; }
+.jdv-root .jdv-doctab-x:hover, .jdv-root .jdv-doctab-add:hover { opacity: 1; background: var(--hover); }
+.jdv-root .jdv-doctab-add { align-self: center; width: 22px; height: 22px; }
+
+/* top bar: menu names */
+.jdv-root .jdv-menubar { display: flex; align-items: stretch; }
+.jdv-root .jdv-menubtn { padding: 0 11px; display: flex; align-items: center; border: 0; background: none; color: var(--text-dim); font-weight: 600; font-size: 11.5px; letter-spacing: .02em; white-space: nowrap; border-bottom: 2px solid transparent; }
+.jdv-root .jdv-menubtn:hover { background: var(--hover); color: var(--text); }
+.jdv-root .jdv-menubtn.open { color: var(--text); background: var(--press); border-bottom-color: var(--accent); }
+.jdv-root .jdv-menubtn.active { color: var(--text); background: var(--hover); outline: 1px solid var(--accent); outline-offset: -2px; } /* the keyboard is on this name (F10) */
+
+/* tool strip: one button per tool */
+.jdv-root .jdv-tool { position: relative; width: 36px; height: 36px; padding: 5px; border: 1px solid transparent; background: none; border-radius: 4px; flex: none; }
+.jdv-root .jdv-tool svg { width: 100%; height: 100%; display: block; }
+.jdv-root .jdv-tool-ico { display: block; width: 100%; height: 100%; pointer-events: none; }
+/* a grouped button (Q14): the corner triangle is the flyout's opener, the family's split button */
+.jdv-root .jdv-tool.split .jdv-tool-caret { position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; cursor: pointer; }
+.jdv-root .jdv-tool.split .jdv-tool-caret::after { content: ''; position: absolute; right: 2px; bottom: 2px; width: 0; height: 0; border-bottom: 5px solid var(--text-faint); border-left: 5px solid transparent; }
+.jdv-root .jdv-tool.split .jdv-tool-caret:hover::after { border-bottom-color: var(--text); }
+.jdv-root .jdv-tool:hover:not([disabled]) { background: var(--hover); }
+.jdv-root .jdv-tool:active:not([disabled]) { background: var(--press); }
+.jdv-root .jdv-tool.active { background: var(--accent-soft); border-color: var(--accent); }
+.jdv-root .jdv-tool[disabled] { opacity: .32; }
+.jdv-root .jdv-strip-sep { width: 26px; height: 1px; margin: 4px 0; flex: none; background: var(--border); }
+
+/* the drop overlay (a file dragged over the window) */
+.jdv-root.drop::after { content: 'Drop drawings to open them'; position: absolute; inset: 8px; border: 3px dashed var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 600; color: var(--accent); background: var(--accent-soft); pointer-events: none; z-index: 50; }
+
+/* ---------- panels (the right column and anything docked like it) ---------- */
+.jdv-root .jdv-panel { min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--panel-solid); }
+.jdv-root .jdv-panel-head { padding: 8px 10px; font-weight: 700; background: var(--panel-head); border-bottom: 1px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jdv-root .jdv-panel-body { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 10px 12px; }
+.jdv-root .jdv-panel-foot { display: flex; gap: 6px; padding: 6px; border-top: 1px solid var(--border); }
+.jdv-root .jdv-panel-empty { color: var(--text-faint); padding: 14px 2px; line-height: 1.5; }
+.jdv-root .jdv-hsplit { flex: none; height: 4px; cursor: row-resize; background: var(--border); }
+.jdv-root .jdv-hsplit:hover { background: var(--accent); }
+.jdv-root .jdv-srow { display: flex; gap: 6px; align-items: center; }
+
+/* property rows */
+.jdv-root .jdv-psec { margin: 12px 0 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; color: var(--text-faint); text-transform: uppercase; }
+.jdv-root .jdv-prow { display: grid; grid-template-columns: 84px 1fr auto; align-items: center; gap: 6px; margin: 5px 0; }
+.jdv-root .jdv-prow.col { grid-template-columns: 1fr; gap: 3px; }
+.jdv-root .jdv-plabel { color: var(--text-dim); }
+.jdv-root .jdv-pval { color: var(--text-dim); font-variant-numeric: tabular-nums; min-width: 38px; text-align: right; }
+.jdv-root .jdv-prow .jdv-swatches { grid-column: 2 / span 2; }
+.jdv-root .jdv-prow select.jdv-input { grid-column: 2 / span 2; }
+.jdv-root .jdv-swatches { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+.jdv-root .jdv-sw { width: 17px; height: 17px; border-radius: 3px; border: 1px solid var(--border-strong); padding: 0; }
+.jdv-root .jdv-sw.on { outline: 2px solid var(--accent); outline-offset: 1px; }
+.jdv-root .jdv-sw.none { background: linear-gradient(45deg, transparent 45%, var(--red) 45%, var(--red) 55%, transparent 55%), var(--input-bg); }
+.jdv-root .jdv-range { width: 100%; accent-color: var(--accent); }
+
+/* lists that scroll inside panels and dialogs */
+.jdv-root .jdv-list { flex: 1; min-height: 0; overflow-y: auto; }
+.jdv-root .jdv-row { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-bottom: 1px solid var(--border); }
+.jdv-root .jdv-row:hover { background: var(--hover); }
+.jdv-root .jdv-row.selected { background: var(--accent-soft); }
+
+/* ---------- status bar ---------- */
+.jdv-root .jdv-st-sep { width: 1px; height: 16px; background: var(--border); margin: 0 6px; }
+.jdv-root .jdv-st-coords { margin-left: 8px; font-variant-numeric: tabular-nums; min-width: 230px; }
+.jdv-root .jdv-st-grow { flex: 1; }
+.jdv-root .jdv-st-hint { color: var(--text); overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- controls ---------- */
+.jdv-root .jdv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0 14px; border: 1px solid var(--border-strong); background: var(--tb-bg2); border-radius: 4px; font-weight: 600; }
+.jdv-root .jdv-btn svg { width: 18px; height: 18px; display: block; }
+.jdv-root .jdv-btn:hover:not([disabled]) { background: var(--hover); border-color: var(--accent); }
+.jdv-root .jdv-btn.primary { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.jdv-root .jdv-btn.primary:hover { background: var(--accent); }
+.jdv-root .jdv-btn.danger { color: var(--red); }
+.jdv-root .jdv-btn.primary.danger { background: var(--red); border-color: var(--red); color: #fff; }
+.jdv-root .jdv-btn.small { height: 24px; padding: 0 9px; font-weight: 500; }
+.jdv-root .jdv-btn.small svg { width: 16px; height: 16px; }
+.jdv-root .jdv-btn.wide { width: 100%; margin: 4px 0; }
+.jdv-root .jdv-btn[disabled] { opacity: .4; }
+.jdv-root .jdv-iconbtn { width: 22px; height: 22px; padding: 2px; border: 0; background: none; border-radius: 3px; }
+.jdv-root .jdv-iconbtn svg { width: 100%; height: 100%; display: block; }
+.jdv-root .jdv-iconbtn:hover { background: var(--hover); }
+.jdv-root .jdv-input { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 3px; padding: 3px 6px; min-height: 24px; color: var(--text); outline: none; user-select: text; width: 100%; min-width: 0; }
+.jdv-root .jdv-input:focus { border-color: var(--accent); }
+.jdv-root .jdv-input.short { width: 90px; }
+.jdv-root textarea.jdv-input { resize: vertical; font-family: inherit; }
+.jdv-root .jdv-chk { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; color: var(--text-dim); }
+.jdv-root .jdv-chk.row { display: flex; white-space: normal; margin: 8px 0; color: var(--text); }
+.jdv-root .jdv-chk input { accent-color: var(--accent); margin: 0; }
+
+/* ---------- menus ---------- */
+.jdv-root .jdv-menu { position: fixed; z-index: 1000; background: var(--panel-solid); border: 1px solid var(--border-strong); border-radius: 5px; box-shadow: var(--shadow); padding: 4px 0; }
+.jdv-root .jdv-menu-item { display: grid; grid-template-columns: 22px 1fr auto 12px; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; white-space: nowrap; }
+.jdv-root .jdv-menu-item:hover:not(.disabled), .jdv-root .jdv-menu-item.hot:not(.disabled) { background: var(--accent-soft); }
+.jdv-root .jdv-menu-item.disabled { opacity: .4; }
+.jdv-root .jdv-menu-ico, .jdv-root .jdv-menu-ico svg { width: 18px; height: 18px; display: block; }
+.jdv-root .jdv-menu-ico i { display: block; width: 14px; height: 14px; border-radius: 3px; margin: 2px; border: 1px solid rgba(0,0,0,.3); }
+.jdv-root .jdv-menu-keys { color: var(--text-faint); font-size: 11px; }
+.jdv-root .jdv-menu-caret { color: var(--text-faint); }
+.jdv-root .jdv-menu-sep { height: 1px; background: var(--border); margin: 4px 0; }
+.jdv-root .jdv-menu-head { padding: 4px 12px; color: var(--text-faint); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+
+/* ---------- dialogs ---------- */
+.jdv-root .jdv-shade { position: fixed; inset: 0; z-index: 900; background: rgba(0, 0, 0, .35); display: flex; align-items: center; justify-content: center; }
+.jdv-root .jdv-dlg { max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); display: flex; flex-direction: column; background: var(--panel-solid); border: 1px solid var(--border-strong); border-radius: 6px; box-shadow: var(--shadow); user-select: none; }
+.jdv-root .jdv-dlg-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 14px; background: var(--panel-head); border-bottom: 1px solid var(--border); border-radius: 6px 6px 0 0; font-weight: 700; cursor: move; }
+.jdv-root .jdv-dlg-x { width: 22px; height: 22px; padding: 4px; border: 0; background: none; border-radius: 3px; }
+.jdv-root .jdv-dlg-x svg { width: 100%; height: 100%; display: block; }
+.jdv-root .jdv-dlg-x:hover { background: var(--hover); }
+.jdv-root .jdv-dlg-body { padding: 12px 14px; overflow-y: auto; }
+.jdv-root .jdv-dlg-text { line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.jdv-root .jdv-dlg-err { color: var(--red); padding: 0 14px; min-height: 0; }
+.jdv-root .jdv-dlg-err:not(:empty) { padding-bottom: 6px; }
+.jdv-root .jdv-dlg-btns { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--border); }
+.jdv-root .jdv-form { display: flex; flex-direction: column; gap: 6px; }
+.jdv-root .jdv-field { display: flex; flex-direction: column; gap: 3px; }
+.jdv-root .jdv-field > span { color: var(--text-dim); font-weight: 600; font-size: 11px; }
+.jdv-root .jdv-field small, .jdv-root .jdv-form > small { color: var(--text-faint); }
+.jdv-root .jdv-inline { display: flex; gap: 6px; align-items: center; }
+.jdv-root .jdv-inline > .jdv-btn { flex: none; white-space: nowrap; }
+.jdv-root .jdv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.jdv-root .jdv-about { text-align: center; }
+.jdv-root .jdv-about-logo { font: 700 36px/1 "Segoe UI", system-ui, sans-serif; letter-spacing: .02em; color: var(--text); margin: 6px 0; }
+.jdv-root .jdv-about-logo span { color: var(--accent); margin-left: 0; }
+.jdv-root .jdv-about .small { color: var(--text-faint); font-size: 11px; } /* not .jdv-btn.small: small buttons keep the normal text colour */
+/* Open-Source Licenses: the notices file as it is, in an area of its own that scrolls (the dialog's buttons stay in view, also in a short window) and can be selected */
+.jdv-root .jdv-licenses { max-height: min(360px, calc(100vh - 150px)); overflow: auto; padding: 8px 10px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 3px; font: 11px/1.45 Consolas, "Cascadia Mono", "Courier New", monospace; }
+.jdv-root .jdv-licenses:focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
+
+/* ---------- toast, busy ---------- */
+.jdv-root .jdv-toasts { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 1100; display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: calc(100vw - 32px); pointer-events: none; }
+.jdv-root .jdv-toast { max-width: 640px; background: var(--panel-solid); border: 1px solid var(--border-strong); border-left: 4px solid var(--green); padding: 8px 14px; border-radius: 4px; box-shadow: var(--shadow); transition: opacity .4s; }
+.jdv-root .jdv-toast.error { border-left-color: var(--red); }
+.jdv-root .jdv-toast.out { opacity: 0; }
+.jdv-root .jdv-busy { position: fixed; inset: 0; z-index: 950; background: rgba(0, 0, 0, .25); display: flex; align-items: center; justify-content: center; cursor: progress; }
+.jdv-root .jdv-busy-box { display: flex; align-items: center; gap: 10px; background: var(--panel-solid); border: 1px solid var(--border-strong); padding: 12px 18px; border-radius: 6px; box-shadow: var(--shadow); font-weight: 600; }
+.jdv-root .jdv-spin { width: 18px; height: 18px; border: 3px solid var(--border-strong); border-top-color: var(--accent); border-radius: 50%; animation: jdv-spin .8s linear infinite; }
+@keyframes jdv-spin { to { transform: rotate(360deg); } }
+
+/* =====================================================================================================================
+   The editor's own parts (src/app): drawing area, panel column, panels, colour picker, status bar details, dialog contents.
+   Spacing is the family's: JD PDF's values where it has one, otherwise whole pixels from the same run of numbers (4 6 8 10 12 14, and the odd
+   1 3 5 9 11 that both programs also write), so there is no common base to hold to; colors only from the theme variables.
+   ===================================================================================================================== */
+
+/* the hidden attribute must win over the display values below (panels, toolbars, empty texts all use it) */
+.jdv-root [hidden] { display: none !important; }
+
+/* ---------- drawing area: rulers + canvas ---------- */
+.jdv-root .jdv-canvas { display: grid; grid-template-columns: 18px minmax(0, 1fr); grid-template-rows: 18px minmax(0, 1fr); }
+.jdv-root .jdv-canvas.no-rulers { grid-template-columns: 0 minmax(0, 1fr); grid-template-rows: 0 minmax(0, 1fr); }
+.jdv-root .jdv-canvas.no-rulers .jdv-ruler, .jdv-root .jdv-canvas.no-rulers .jdv-ruler-corner { display: none; }
+.jdv-root .jdv-ruler-corner { grid-column: 1; grid-row: 1; background: var(--bar-bg); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.jdv-root .jdv-ruler { display: block; background: var(--bar-bg); }
+.jdv-root .jdv-ruler.h { grid-column: 2; grid-row: 1; width: 100%; height: 18px; }
+.jdv-root .jdv-ruler.v { grid-column: 1; grid-row: 2; width: 18px; height: 100%; }
+.jdv-root .jdv-stage { grid-column: 2; grid-row: 2; position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.jdv-root .jdv-view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+.jdv-root .jdv-toolopts { position: absolute; left: 0; right: 0; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 2px 8px; background: var(--bar-bg); border-bottom: 1px solid var(--border); }
+
+/* ---------- panel column ---------- */
+/* the scrolling panels (Properties, Align, Pathfinder) on top, the splitter, then the docked panel (Layers) with a height of its own:
+   30 % of the column until the splitter is used, never below 120 px, and the scrolling part keeps 120 px (see panels/panel.js) */
+.jdv-root .jdv-right { overflow: hidden; }
+.jdv-root .jdv-right-main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; }
+.jdv-root .jdv-right-dock { flex: none; display: flex; flex-direction: column; height: 30%; min-height: calc(120px + var(--dock-extra, 0px)); max-height: calc(100% - 124px); } /* --dock-extra: the height of INFO above Layers (panels/panel.js) */
+.jdv-root .jdv-right-dock.folded { height: auto; min-height: 0; }
+.jdv-root .jdv-right.dock-alone > .jdv-right-dock { flex: 1 1 auto; height: auto; max-height: none; }
+.jdv-root .jdv-hsplit { position: relative; z-index: 1; }
+.jdv-root .jdv-hsplit::before { content: ''; position: absolute; left: 0; right: 0; top: -3px; bottom: -3px; } /* a taller place to take hold of */
+.jdv-root .jdv-hsplit.dragging, .jdv-root .jdv-hsplit:focus-visible { background: var(--accent); outline: none; }
+.jdv-root .jdv-fpanel { flex: none; overflow: visible; border-bottom: 1px solid var(--border); }
+.jdv-root .jdv-fpanel.grow { flex: 1 1 160px; min-height: 160px; overflow: hidden; }
+.jdv-root .jdv-right-dock > .jdv-fpanel.grow { flex: 1 1 auto; min-height: 0; border-bottom: 0; }
+.jdv-root .jdv-right-dock > .jdv-fpanel.grow.closed { flex: none; }
+.jdv-root .jdv-fpanel > .jdv-panel-head { display: flex; align-items: center; gap: 6px; flex: none; height: 28px; padding: 0 4px 0 10px; font-size: 11px; letter-spacing: .06em; cursor: default; }
+.jdv-root .jdv-panel-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jdv-root .jdv-chev { width: 20px; height: 20px; flex: none; opacity: .75; }
+.jdv-root .jdv-chev:hover { opacity: 1; }
+.jdv-root .jdv-chev svg { transition: transform .12s; }
+.jdv-root .jdv-chev.closed svg { transform: rotate(-90deg); }
+.jdv-root .jdv-fpanel > .jdv-panel-body { flex: none; overflow: visible; padding: 0 10px 10px; }
+.jdv-root .jdv-fpanel.grow > .jdv-panel-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.jdv-root .jdv-fpanel.closed > .jdv-panel-body { display: none; }
+.jdv-root .jdv-fpanel.closed > .jdv-panel-head { border-bottom: 0; }
+.jdv-root .jdv-fpanel.grow.closed { flex: none; min-height: 0; }
+.jdv-root .jdv-iconbtn[disabled], .jdv-root .jdv-input[disabled], .jdv-root .jdv-sw[disabled], .jdv-root .jdv-refpt[disabled], .jdv-root .jdv-range[disabled] { opacity: .35; }
+.jdv-root .jdv-sw[disabled]:hover, .jdv-root .jdv-refpt[disabled]:hover { outline: none; }
+.jdv-root .jdv-iconbtn[disabled]:hover { background: none; }
+
+/* ---------- Properties ---------- */
+.jdv-root .jdv-props .jdv-psec { margin: 8px 0 5px; }
+/* The label column is 96 px in every panel of the right column, Properties and Align alike, so the fields start at one x all the way down
+   (JD PDF's 84 px cuts "Reference point", the longest label, in two lines: it is about 90 px in 12 px type); a label never wraps.
+   The pairs (X Y, W H, Cap Join) and the opacity row set their own columns below, after this rule. */
+.jdv-root .jdv-panel .jdv-prow { grid-template-columns: 96px 1fr auto; }
+.jdv-root .jdv-panel .jdv-plabel { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jdv-root .jdv-pfold { display: flex; align-items: center; gap: 2px; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
+.jdv-root .jdv-pfold:hover { color: var(--text-dim); }
+.jdv-root .jdv-pfold:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.jdv-root .jdv-pfold .jdv-ico, .jdv-root .jdv-pfold .jdv-ico svg { width: 14px; height: 14px; flex: none; }
+.jdv-root .jdv-pfold .jdv-ico svg { transition: transform .12s; }
+.jdv-root .jdv-pfold[aria-expanded="false"] .jdv-ico svg { transform: rotate(-90deg); }
+.jdv-root .jdv-ppair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 8px; } /* two rows side by side: X and Y, W and H, Cap and Join */
+.jdv-root .jdv-ppair > .jdv-prow { grid-template-columns: 14px minmax(0, 1fr); gap: 4px; }
+.jdv-root .jdv-ppair.wide > .jdv-prow { grid-template-columns: 30px minmax(0, 1fr); }
+.jdv-root .jdv-ppair > .jdv-prow > .jdv-input:last-child, .jdv-root .jdv-ppair > .jdv-prow > .jdv-togs { grid-column: 2; }
+.jdv-root .jdv-info.jdv-ppair > .jdv-prow { grid-template-columns: 40px minmax(0, 1fr); margin: 4px 0; } /* INFO: its own labels (dX, Angle, Scale) need 40 px */
+.jdv-root .jdv-props .jdv-panel-empty { padding: 8px 0 0; }
+.jdv-root .jdv-prow > .jdv-input:last-child { grid-column: 2 / span 2; }
+.jdv-root .jdv-refgrid { display: grid; grid-template-columns: repeat(3, 10px); grid-template-rows: repeat(3, 10px); gap: 6px; padding: 6px; justify-self: start; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 3px; }
+.jdv-root .jdv-refpt { width: 10px; height: 10px; padding: 0; border: 1px solid var(--text-faint); border-radius: 2px; background: none; }
+.jdv-root .jdv-refpt:hover { border-color: var(--accent); }
+.jdv-root .jdv-refpt.on { background: var(--accent); border-color: var(--accent); }
+.jdv-root .jdv-paintbtn { width: 44px; height: 22px; justify-self: start; border-radius: 3px; }
+.jdv-root .jdv-sw.mixed { background: repeating-linear-gradient(45deg, var(--border-strong) 0 4px, var(--panel-solid) 4px 8px); }
+.jdv-root .jdv-paintname { text-align: left; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jdv-root .jdv-togs { gap: 2px; grid-column: 2 / span 2; }
+.jdv-root .jdv-tog { border: 1px solid transparent; }
+.jdv-root .jdv-tog.on { background: var(--accent-soft); border-color: var(--accent); }
+.jdv-root .jdv-props .jdv-oprow { grid-template-columns: 1fr 56px; }
+.jdv-root .jdv-oprow .jdv-range { grid-column: 1; }
+.jdv-root .jdv-oprow > .jdv-input:last-child { grid-column: 2; }
+.jdv-root .jdv-pct { text-align: right; }
+
+/* ---------- Align ---------- */
+.jdv-root .jdv-align .jdv-psec:first-of-type { margin-top: 10px; }
+.jdv-root .jdv-align-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.jdv-root .jdv-align-gap { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.jdv-root .jdv-align-gap .jdv-input { width: 64px; }
+.jdv-root .jdv-note { margin-top: 8px; color: var(--text-faint); font-size: 11px; } /* the line of words under a panel's buttons (Align, Pathfinder) */
+.jdv-root .jdv-note.tall { min-height: 2.7em; } /* two lines (2 x the root's 1.35), so pointing at a button never changes the height of the panel */
+
+/* ---------- Layers ---------- */
+.jdv-root .jdv-layerspanel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.jdv-root .jdv-list { position: relative; }
+.jdv-root .jdv-lrow { height: 24px; padding: 0 6px 0 2px; gap: 2px; }
+.jdv-root .jdv-lrow.layer { background: var(--panel-head); font-weight: 600; }
+.jdv-root .jdv-lrow.layer:hover { background: var(--hover); }
+.jdv-root .jdv-lrow.layer.active { box-shadow: inset 3px 0 0 var(--accent); }
+.jdv-root .jdv-lrow.off .jdv-lname, .jdv-root .jdv-lrow.off .jdv-lkind { opacity: .45; }
+.jdv-root .jdv-lrow.islocked .jdv-lname { color: var(--text-dim); }
+.jdv-root .jdv-lrow.dragging { opacity: .5; }
+.jdv-root .jdv-lrow.drop-into { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.jdv-root .jdv-list.is-dragging, .jdv-root .jdv-list.is-dragging * { cursor: grabbing; }
+.jdv-root .jdv-lbtn { width: 20px; height: 20px; flex: none; padding: 2px; display: inline-flex; }
+.jdv-root .jdv-lbtn.faint { opacity: .35; }
+.jdv-root .jdv-lrow:hover .jdv-lbtn.faint { opacity: .8; }
+.jdv-root .jdv-lbtn.caret { opacity: .8; }
+.jdv-root .jdv-caret-gap { pointer-events: none; }
+.jdv-root .jdv-indent { flex: none; height: 1px; }
+.jdv-root .jdv-lkind { width: 16px; height: 16px; flex: none; display: inline-flex; color: var(--text-dim); }
+.jdv-root .jdv-lkind .jdv-ico, .jdv-root .jdv-lkind .jdv-ico svg { width: 16px; height: 16px; }
+.jdv-root .jdv-chip { width: 10px; height: 10px; margin: 0 4px; padding: 0; flex: none; border: 1px solid var(--border-strong); border-radius: 2px; }
+.jdv-root .jdv-chip:hover { border-color: var(--accent); }
+.jdv-root .jdv-lname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jdv-root .jdv-lname-edit { flex: 1; height: 20px; min-height: 20px; padding: 0 4px; }
+.jdv-root .jdv-lcount { flex: none; min-width: 14px; text-align: right; color: var(--text-faint); font-size: 11px; }
+.jdv-root .jdv-dropmark { position: absolute; left: 0; right: 0; height: 2px; background: var(--accent); pointer-events: none; z-index: 2; }
+.jdv-root .jdv-layerspanel .jdv-panel-empty { padding: 8px 10px; }
+
+/* ---------- colour picker ---------- */
+.jdv-root .jdv-menu.jdv-picker { width: 232px; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+.jdv-root .jdv-picker-top { display: flex; align-items: center; gap: 6px; }
+.jdv-root .jdv-picker-chip { width: 28px; height: 24px; flex: none; border: 1px solid var(--border-strong); border-radius: 3px; background: var(--input-bg); }
+.jdv-root .jdv-picker-chip.none { background: linear-gradient(45deg, transparent 45%, var(--red) 45%, var(--red) 55%, transparent 55%), var(--input-bg); }
+.jdv-root .jdv-picker-chip.mixed { background: repeating-linear-gradient(45deg, var(--border-strong) 0 4px, var(--panel-solid) 4px 8px); }
+.jdv-root .jdv-picker-hex { flex: 1; font-variant-numeric: tabular-nums; }
+.jdv-root .jdv-picker-hex.bad, .jdv-root .jdv-input.bad { border-color: var(--red); }
+.jdv-root .jdv-picker-none { flex: none; }
+.jdv-root .jdv-picker-row { display: grid; grid-template-columns: 14px minmax(0, 1fr) 44px; align-items: center; gap: 6px; }
+.jdv-root .jdv-picker-num { text-align: right; padding: 3px 4px; }
+.jdv-root .jdv-picker-range { -webkit-appearance: none; appearance: none; height: 8px; border-radius: 4px; border: 1px solid var(--border-strong); margin: 0; }
+.jdv-root .jdv-picker-range::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 16px; border-radius: 3px; background: var(--panel-solid); border: 1px solid var(--text-dim); }
+.jdv-root .jdv-picker-range:focus-visible::-webkit-slider-thumb { border-color: var(--accent); }
+.jdv-root .jdv-picker .jdv-psec { margin: 0 0 3px; } /* a swatch group's name is a section head (.jdv-psec) with less room around it */
+.jdv-root .jdv-picker-group + .jdv-picker-group { margin-top: 6px; }
+.jdv-root .jdv-sw:hover { outline: 1px solid var(--accent); outline-offset: 1px; }
+
+/* ---------- status bar ---------- */
+.jdv-root .jdv-st-coords { white-space: pre; }
+.jdv-root .jdv-st-sel { color: var(--text-dim); }
+.jdv-root .jdv-st-hint { flex: 0 1 auto; min-width: 0; }
+.jdv-root .jdv-st-zoom { height: 20px; min-width: 56px; padding: 0 6px; border: 0; border-radius: 3px; background: none; color: var(--text-dim); text-align: right; font-variant-numeric: tabular-nums; }
+.jdv-root .jdv-st-zoom:hover { background: var(--hover); color: var(--text); }
+
+/* ---------- dialogs: one scrolling area, head / error line / buttons always in view ---------- */
+.jdv-root .jdv-dlg-head, .jdv-root .jdv-dlg-err, .jdv-root .jdv-dlg-btns { flex: none; }
+.jdv-root .jdv-dlg-body { flex: 1 1 auto; min-height: 0; }
+.jdv-root .jdv-dlg-body .jdv-form > * { flex-shrink: 0; }
+.jdv-root .jdv-dlg-body .jdv-form > .jdv-psec:first-child { margin-top: 0; }
+.jdv-root .jdv-dlg-body .jdv-psec { margin: 12px 0 4px; }
+.jdv-root .jdv-dlg-body > .jdv-psec:first-child { margin-top: 0; }
+.jdv-root .jdv-inline > .jdv-input { flex: 1; }
+.jdv-root .jdv-times { color: var(--text-faint); flex: none; }
+.jdv-root .jdv-sevlist { margin: 6px 0 0; padding-left: 18px; } /* Error / Warning / Note lines: the Opened-with-warnings box and the DXF report */
+.jdv-root .jdv-sevlist li { margin: 4px 0; line-height: 1.5; overflow-wrap: anywhere; }
+.jdv-root .jdv-shortcuts { display: flex; flex-direction: column; }
+.jdv-root .jdv-keygroup { flex: none; }
+.jdv-root .jdv-keygroup + .jdv-keygroup { margin-top: 4px; }
+.jdv-root .jdv-linerow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 0; border-bottom: 1px solid var(--border); } /* a name and its value on one line: shortcuts, the DXF report */
+.jdv-root .jdv-linerow kbd { font: inherit; font-size: 11px; padding: 0 6px; border: 1px solid var(--border-strong); border-radius: 3px; background: var(--input-bg); color: var(--text-dim); white-space: nowrap; }
+
+/* ---------- messages ---------- */
+.jdv-root .jdv-toast.warn { border-left-color: var(--yellow); }
+.jdv-root .jdv-toast.info { border-left-color: var(--accent); }
+
+/* ---------- part B: Transform, Offset Path and Export dialogs, Pathfinder panel ---------- */
+.jdv-root .jdv-nested { padding-left: 22px; } /* the fields that belong to the radio button above them */
+.jdv-root .jdv-choice > small { display: block; margin: -4px 0 8px 22px; color: var(--text-faint); line-height: 1.4; } /* the sentence under a radio button that needs explaining */
+.jdv-root .jdv-sizeline { line-height: 1.4; } /* the picture's size (PNG) and what a unit makes of the drawing (DXF): a field hint, so the hint's faint color */
+.jdv-root .jdv-reportrows { margin: 8px 0; }
+
+
+/* ---------- a short window: the tool strip wraps into two columns, so every tool shows without scrolling ---------- */
+/* one column of fourteen tools needs a window about 620 px high; below that they sit two to a row (the strip's column is two buttons wide) */
+@media (max-height: 620px) {
+  .jdv-root { grid-template-columns: 82px minmax(0, 1fr) 260px; }
+  .jdv-root .jdv-strip { display: grid; grid-template-columns: repeat(2, 36px); justify-content: center; justify-items: center; align-content: start; gap: 2px; }
+  .jdv-root .jdv-strip-sep { grid-column: 1 / -1; }
+}

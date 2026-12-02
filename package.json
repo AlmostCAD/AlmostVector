@@ -1,0 +1,35 @@
+{
+  "name": "jdvector",
+  "productName": "AlmostVector",
+  "version": "0.4.0",
+  "description": "AlmostVector - vector drawing and shop DXF tool (AlmostCAD suite)",
+  "author": "AlmostWorks",
+  "license": "MIT OR Apache-2.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:release": "node build.mjs --release",
+    "test": "node --test",
+    "e2e": "bash e2e/run_all.sh",
+    "start": "npm run build && electron .",
+    "pack:win": "node tools/pack-win.mjs"
+  },
+  "dependencies": {
+    "@cantoo/pdf-lib": "2.11.1",
+    "fast-xml-parser": "5.11.2",
+    "immer": "11.1.21",
+    "path-bool": "1.0.4"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "@resvg/resvg-js": "2.6.2",
+    "canvaskit-wasm": "0.42.0",
+    "clipper2-js": "1.2.4",
+    "electron": "44.5.1",
+    "esbuild": "0.28.2",
+    "paper": "0.12.18",
+    "pdfjs-dist": "6.4.299"
+  }
+}

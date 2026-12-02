@@ -1,0 +1,65 @@
+/* Theme variables - identical to JDcad (JDCAD src/styles/app.css: the JDcad logo look), so the module looks the same standalone and in the JDcad hub. */
+:root, :root[data-theme="dark"], [data-theme="dark"] {
+  --app-bg: #06080d;
+  --bar-bg: #090c12;
+  --tb-bg: #0c1017;
+  --tb-bg2: #10151d;
+  --panel-bg: rgba(11, 15, 22, 0.96);
+  --panel-solid: #0b0f16;
+  --panel-head: #111720;
+  --input-bg: #05070b;
+  --input-border: #263243;
+  --border: #1b2330;
+  --border-strong: #2b3647;
+  --text: #e3e9f1;
+  --text-dim: #95a5b9;
+  --text-faint: #617288;
+  --accent: #2f8fd8;
+  --accent-strong: #1f7ac0;
+  --accent-soft: rgba(47, 143, 216, 0.22);
+  --orange: #f08a24;
+  --green: #3aa655;
+  --red: #e0533f;
+  --yellow: #e7b416;
+  --hover: rgba(130, 170, 220, 0.09);
+  --press: rgba(130, 170, 220, 0.16);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+  --canvas-top: #1a2333;
+  --canvas-bot: #05070b;
+  --tl-bg: #080b11;
+  --tl-item: #141b26;
+  --label-bg: rgba(8, 11, 17, 0.92);
+  --label-text: #f2f5f8;
+  --dim-text: #ffd27a;
+  color-scheme: dark;
+}
+:root[data-theme="light"], [data-theme="light"] {
+  --app-bg: #dfe3e8;
+  --bar-bg: #e8ebef;
+  --tb-bg: #f6f7f9;
+  --tb-bg2: #eef0f3;
+  --panel-bg: rgba(250, 251, 252, 0.96);
+  --panel-solid: #fafbfc;
+  --panel-head: #eef1f4;
+  --input-bg: #ffffff;
+  --input-border: #b9c2cc;
+  --border: #d3d9df;
+  --border-strong: #b9c2cc;
+  --text: #24303b;
+  --text-dim: #5a6876;
+  --text-faint: #8a96a3;
+  --accent: #0a84d0;
+  --accent-strong: #0670b3;
+  --accent-soft: rgba(10, 132, 208, 0.16);
+  --hover: rgba(0, 0, 0, 0.06);
+  --press: rgba(0, 0, 0, 0.11);
+  --shadow: 0 6px 24px rgba(30, 40, 50, 0.22);
+  --canvas-top: #ffffff;
+  --canvas-bot: #cfd8e1;
+  --tl-bg: #e9ecf0;
+  --tl-item: #ffffff;
+  --label-bg: rgba(255, 255, 255, 0.95);
+  --label-text: #1d2833;
+  --dim-text: #1d2833;
+  color-scheme: light;
+}

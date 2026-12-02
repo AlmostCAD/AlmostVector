@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-written for test/io-svg.test.mjs, in the way other programs draw circles: as four cubic curves (kappa = 0.5523).
+     The reader must find the circles again (recognizeArcs) so a hole in a plate leaves JD Vector as one CIRCLE, not four curves.
+     No width or height: 1 unit = 1 px = 1/96 in; the page is 6 in x 4 in (576 x 384). Shapes in order:
+     1 one decimal, r = 25 px, centre (65, 65)          => a circle
+     2 six decimals, relative, r = 50 px, centre (195, 100) => a circle
+     3 a circle of r = 144 px (1.5 in) centre (400, 190), absolute          => a circle
+     4 rounded rectangle 120 x 80 px, corner radius 20 px, at (20, 250)     => four lines and four arcs
+     5 an ellipse 60 x 30 (semi axes) at (200, 300)                         => stays four cubics
+     6 a small circle of r = 0.05 in = 4.8 px at (300, 350)                 => a circle
+     7 a squashed circle: the same four curves as 3, but in a group scaled by 1 and 0.6 vertically (an ellipse) => cubics only, no arcs -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 384" width="576" height="384">
+  <path fill="#cc3333" d="M90,65c0,13.8-11.2,25-25,25S40,78.8,40,65S51.2,40,65,40S90,51.2,90,65z"/>
+  <path fill="none" stroke="#000000" d="m 245,100 c 0,27.614237 -22.385763,50 -50,50 -27.614237,0 -50,-22.385763 -50,-50 0,-27.614237 22.385763,-50 50,-50 27.614237,0 50,22.385763 50,50 z"/>
+  <path fill="none" stroke="#0000ff" d="M544,190 C544,269.529 479.529,334 400,334 C320.471,334 256,269.529 256,190 C256,110.471 320.471,46 400,46 C479.529,46 544,110.471 544,190 Z"/>
+  <path fill="#33cc33" d="M40,250 H100 C111.046,250 120,258.954 120,270 V310 C120,321.046 111.046,330 100,330 H40 C28.954,330 20,321.046 20,310 V270 C20,258.954 28.954,250 40,250 Z" transform="translate(0 0)"/>
+  <path fill="#ff9900" d="M260,300 C260,316.569 233.137,330 200,330 C166.863,330 140,316.569 140,300 C140,283.431 166.863,270 200,270 C233.137,270 260,283.431 260,300 Z"/>
+  <path fill="#9933cc" d="M304.8,350 C304.8,352.651 302.651,354.8 300,354.8 C297.349,354.8 295.2,352.651 295.2,350 C295.2,347.349 297.349,345.2 300,345.2 C302.651,345.2 304.8,347.349 304.8,350 Z"/>
+  <g transform="translate(0 150) scale(1 0.6) translate(0 -150)">
+    <path fill="none" stroke="#666666" d="M544,190 C544,269.529 479.529,334 400,334 C320.471,334 256,269.529 256,190 C256,110.471 320.471,46 400,46 C479.529,46 544,110.471 544,190 Z"/>
+  </g>
+</svg>
